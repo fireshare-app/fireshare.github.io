@@ -452,24 +452,47 @@
         <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           <!-- Copy -->
           <div class="lg:col-span-7 min-w-0">
-            <div
-              class="inline-flex flex-wrap items-center gap-x-2 gap-y-1 max-w-full rounded-full border hairline bg-white/[0.03] pl-1.5 pr-3 py-1 text-[12.5px] text-gray-400 mb-7"
+            <!-- The first thing people read: points at the Cloud waitlist. -->
+            <a
+              href="#cloud"
+              class="group inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 max-w-full rounded-full border border-fire-500/25 bg-fire-500/[0.06] hover:bg-fire-500/[0.11] hover:border-fire-500/40 pl-1.5 pr-3 py-1 text-[12.5px] text-gray-400 mb-7 transition-colors"
             >
               <span
-                class="px-2 py-0.5 rounded-full bg-fire-500/15 text-fire-400 font-semibold font-mono text-[11.5px]"
-                data-stat="version"
-                >v1.8.1</span
+                class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-fire-500/15 text-fire-400 font-semibold font-mono text-[11.5px]"
               >
-              <span data-stat="release-title"
-                >Uploader visibility and smarter game matching</span
+                <span class="relative flex w-1.5 h-1.5" aria-hidden="true">
+                  <span
+                    class="absolute inset-0 rounded-full bg-fire-400 opacity-75 motion-safe:animate-ping"
+                  ></span>
+                  <span
+                    class="relative w-1.5 h-1.5 rounded-full bg-fire-400"
+                  ></span>
+                </span>
+                Coming soon
+              </span>
+              <span
+                ><strong class="font-semibold text-white">Fireshare Cloud</strong
+                ><span class="hidden sm:inline">
+                  — all of Fireshare, none of the server</span
+                ></span
               >
-              <span class="hidden sm:inline text-gray-600">·</span>
-              <a
-                href="/changelog"
-                class="hidden sm:inline text-gray-300 hover:text-white"
-                >changelog</a
-              >
-            </div>
+              <span
+                class="inline-flex items-center gap-1 font-medium text-fire-400 group-hover:text-fire-300"
+                >Get notified<svg
+                  class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 5l7 7-7 7"
+                  /></svg
+              ></span>
+            </a>
 
             <h1
               class="text-[2.6rem] leading-[1.03] sm:text-6xl lg:text-[4.1rem] font-black text-white tracking-[-0.035em]"
@@ -553,6 +576,21 @@
               <div class="flex items-baseline gap-1.5">
                 <dd class="font-mono text-white font-semibold">GPLv3</dd>
                 <dt class="text-gray-500">free to self-host</dt>
+              </div>
+              <div class="flex items-baseline gap-1.5">
+                <dd
+                  class="font-mono text-white font-semibold"
+                  data-stat="version"
+                >
+                  v1.9.8
+                </dd>
+                <dt>
+                  <a
+                    href="/changelog"
+                    class="text-gray-500 hover:text-gray-300 underline decoration-white/15 underline-offset-[3px] hover:decoration-white/40 transition-colors"
+                    >latest release</a
+                  >
+                </dt>
               </div>
             </dl>
           </div>
@@ -738,10 +776,9 @@
             You already recorded it.<br />Why does someone else get to hold it?
           </h2>
           <p class="mt-5 text-gray-400 text-lg leading-relaxed">
-            Every clip host solves the same problem the same way: take your
-            file, shrink it, put it behind their brand, and charge you when you
-            outgrow the free tier. Fireshare skips all of that — the file stays
-            on your disk and the link points at your server.
+            Clip hosts take your file, shrink it, brand it, and charge you once
+            you outgrow the free tier. Fireshare keeps the file on your disk and
+            points the link at your server.
           </p>
         </div>
 
@@ -775,28 +812,19 @@
             <ul class="space-y-3.5 text-[14.5px] text-gray-500">
               <li class="flex gap-3">
                 <span class="text-gray-600 mt-0.5 shrink-0">✕</span>Your file
-                lives on someone else's disk, under their terms of service
+                lives on their disk, under their terms
               </li>
               <li class="flex gap-3">
                 <span class="text-gray-600 mt-0.5 shrink-0">✕</span>Re-encoded
-                on upload — the 1440p clip your viewers get is not the one you
-                recorded
+                on upload, so viewers never see what you recorded
               </li>
               <li class="flex gap-3">
                 <span class="text-gray-600 mt-0.5 shrink-0">✕</span>Upload caps
-                and storage tiers decide what you're allowed to share
+                and storage tiers decide what you can share
               </li>
               <li class="flex gap-3">
-                <span class="text-gray-600 mt-0.5 shrink-0">✕</span>Links rot:
-                accounts lapse, free tiers expire, clips get pruned
-              </li>
-              <li class="flex gap-3">
-                <span class="text-gray-600 mt-0.5 shrink-0">✕</span>Ads,
-                watermarks and sign-up walls between your friend and your clip
-              </li>
-              <li class="flex gap-3">
-                <span class="text-gray-600 mt-0.5 shrink-0">✕</span>Monthly
-                subscription, forever, for a folder of videos
+                <span class="text-gray-600 mt-0.5 shrink-0">✕</span>Links rot
+                when accounts lapse or clips get pruned
               </li>
             </ul>
           </div>
@@ -825,32 +853,19 @@
             <ul class="space-y-3.5 text-[14.5px] text-gray-300">
               <li class="flex gap-3">
                 <span class="text-fire-400 mt-0.5 shrink-0">✓</span>Your file
-                never moves — it sits in the folder you mounted
+                stays in the folder you mounted
               </li>
               <li class="flex gap-3">
-                <span class="text-fire-400 mt-0.5 shrink-0">✓</span>
-                <span
-                  >The original is served untouched; transcodes are
-                  <em class="not-italic text-white">extra</em> qualities, never
-                  replacements</span
-                >
+                <span class="text-fire-400 mt-0.5 shrink-0">✓</span>Viewers get
+                the original, untouched
               </li>
               <li class="flex gap-3">
                 <span class="text-fire-400 mt-0.5 shrink-0">✓</span>A 2.4&nbsp;GB
-                clip is as shareable as a 12&nbsp;MB one. Your disk is the limit
+                clip shares as easily as a 12&nbsp;MB one
               </li>
               <li class="flex gap-3">
                 <span class="text-fire-400 mt-0.5 shrink-0">✓</span>Links last
-                exactly as long as you keep the file
-              </li>
-              <li class="flex gap-3">
-                <span class="text-fire-400 mt-0.5 shrink-0">✓</span>No account
-                needed to watch. Public, link-only, or password-protected —
-                per&nbsp;file
-              </li>
-              <li class="flex gap-3">
-                <span class="text-fire-400 mt-0.5 shrink-0">✓</span>Free and
-                GPLv3. You already pay for the hardware
+                as long as you keep the file
               </li>
             </ul>
           </div>
@@ -880,25 +895,10 @@
               Copy link. Paste. Done.
             </h3>
             <p class="mt-4 text-gray-400 leading-relaxed">
-              Open a clip, grab its URL, and it plays in the browser for anyone
-              you send it to — with a real title, thumbnail and inline player
-              when it unfurls in Discord, Slack or Twitter. Trim the dead air
-              off the front first if you want — the crop is reversible.
+              Grab a clip's URL and it plays in the browser for anyone you send
+              it to — with a real title, thumbnail and inline player when it
+              unfurls in Discord, Slack or Twitter.
             </p>
-            <ul class="mt-6 space-y-2.5 text-[14px] text-gray-400">
-              <li class="flex gap-2.5">
-                <span class="text-fire-400">·</span>Per-file privacy: public,
-                link-only, or password
-              </li>
-              <li class="flex gap-2.5">
-                <span class="text-fire-400">·</span>Open Graph previews that
-                embed instead of showing a bare URL
-              </li>
-              <li class="flex gap-2.5">
-                <span class="text-fire-400">·</span>Titles, descriptions, tags
-                and custom thumbnails
-              </li>
-            </ul>
           </div>
           <div class="lg:col-span-7 reveal">
             <div class="shot">
@@ -932,25 +932,10 @@
               It sorts your clips by game, on its own
             </h3>
             <p class="mt-4 text-gray-400 leading-relaxed">
-              Fireshare reads what you dropped in and groups it by game, pulling
-              cover art automatically. Four hundred clips stop being a wall of
+              Four hundred clips stop being a wall of
               <code class="text-gray-300 text-[13px]">2026-03-05_20-05-14</code>
-              and turn into shelves you can actually browse.
+              and turn into shelves, with the cover art pulled in for you.
             </p>
-            <ul class="mt-6 space-y-2.5 text-[14px] text-gray-400">
-              <li class="flex gap-2.5">
-                <span class="text-fire-400">·</span>Automatic game detection
-                with cover art
-              </li>
-              <li class="flex gap-2.5">
-                <span class="text-fire-400">·</span>Tags, folders and search
-                across titles, tags and games
-              </li>
-              <li class="flex gap-2.5">
-                <span class="text-fire-400">·</span>Images get the same
-                treatment — gallery, lightbox, links
-              </li>
-            </ul>
           </div>
           <div class="lg:col-span-7 lg:order-1 reveal">
             <div class="shot">
@@ -982,11 +967,9 @@
               Hand out accounts, not your admin password
             </h3>
             <p class="mt-4 text-gray-400 leading-relaxed">
-              New in v1.8.0: invite your squad with a link. Each of them gets a
-              profile page at
-              <code class="text-gray-300 text-[13px]">/u/username</code> showing
-              their own uploads, and you decide exactly what they're allowed to
-              do. Settings and user management stay yours.
+              Invite your squad with a link. Each of them gets a profile page at
+              <code class="text-gray-300 text-[13px]">/u/username</code> and only
+              the permissions you hand out.
             </p>
             <div class="mt-6 flex flex-wrap gap-2">
               <span
@@ -1022,23 +1005,19 @@
                 >manage_library</span
               >
             </div>
-            <p class="mt-4 text-[13px] text-gray-500">
-              Eleven capability keys, or three presets — Viewer, Contributor,
-              Curator.
-            </p>
           </div>
           <div class="lg:col-span-7 reveal">
             <div class="shot">
               <picture>
                 <source
-                  srcset="assets/images/uploading.webp"
+                  srcset="assets/images/profile.webp"
                   type="image/webp"
                 />
                 <img
-                  src="assets/images/uploading.png"
-                  alt="Uploading a clip to Fireshare, choosing whether it lands in the public or private feed"
-                  width="2560"
-                  height="1368"
+                  src="assets/images/profile.png"
+                  alt="A user's profile page in Fireshare: avatar, bio, counts of videos, images, views and games, and a grid of their uploaded clips"
+                  width="1292"
+                  height="688"
                   class="w-full block"
                   loading="lazy"
                 />
@@ -1062,25 +1041,10 @@
               Still just files, in a folder, on your server
             </h3>
             <p class="mt-4 text-gray-400 leading-relaxed">
-              No opaque blob store, no external database to run. Point Fireshare
-              at a directory and it scans what's there. The file manager gives
-              you bulk moves, privacy changes and transcode cleanup — and if you
-              ever walk away, your clips are exactly where you left them.
+              No blob store, no external database. Point Fireshare at a
+              directory and it scans what's there. If you ever walk away, your
+              clips are exactly where you left them.
             </p>
-            <ul class="mt-6 space-y-2.5 text-[14px] text-gray-400">
-              <li class="flex gap-2.5">
-                <span class="text-fire-400">·</span>Optional transcoding, CPU or
-                NVIDIA NVENC, off by default
-              </li>
-              <li class="flex gap-2.5">
-                <span class="text-fire-400">·</span>Viewers pick a quality;
-                buffering drops them down automatically
-              </li>
-              <li class="flex gap-2.5">
-                <span class="text-fire-400">·</span>PUID/PGID so files stay
-                owned by you, not root
-              </li>
-            </ul>
           </div>
           <div class="lg:col-span-7 lg:order-1 reveal">
             <div class="shot">
@@ -1137,9 +1101,8 @@
           </div>
           <div class="lg:col-span-6 reveal">
             <p class="text-gray-400 text-lg leading-relaxed">
-              Put videos into an ordered set and Fireshare plays it like a show.
-              Episodes run in order, playback picks up where you stopped, and
-              the next one starts on its own.
+              Put videos in order and Fireshare plays them like a show: it picks
+              up where you stopped and starts the next one on its own.
             </p>
             <div class="mt-5 flex flex-wrap gap-2">
               <span
@@ -1228,9 +1191,8 @@
                 Press play once
               </h3>
               <p class="mt-2 text-[14px] text-gray-400 leading-relaxed">
-                Previous, next and autoplay into the next video. Progress is
-                saved to your account, so the couch picks up where the laptop
-                left off, and anything you finish gets a check mark.
+                Progress follows your account, so the couch picks up where the
+                laptop left off.
               </p>
             </div>
           </div>
@@ -1257,9 +1219,7 @@
                 Decide who gets in
               </h3>
               <p class="mt-2 text-[14px] text-gray-400 leading-relaxed">
-                Each collection has its own door: public, link-only, password,
-                or signed-in users, either all of them or just the people you
-                pick.
+                Public, link-only, password, or just the people you pick.
               </p>
             </div>
           </div>
@@ -1286,19 +1246,12 @@
                 Curate without copying
               </h3>
               <p class="mt-2 text-[14px] text-gray-400 leading-relaxed">
-                Collections link to videos instead of duplicating them, so one
-                clip can sit in a season, a highlight reel and a watch party at
-                once. Add from your library or upload straight into one.
+                One clip can sit in a season, a highlight reel and a watch party
+                without being copied.
               </p>
             </div>
           </div>
         </div>
-
-        <p class="mt-10 text-[13px] text-gray-500 reveal">
-          Upload tokens can drop new videos straight into a collection, and the
-          Curator preset includes the
-          <code class="text-gray-400">manage_collections</code> permission.
-        </p>
       </div>
     </section>
 
@@ -1392,8 +1345,7 @@
           Plays <code class="text-gray-400">.mp4</code>,
           <code class="text-gray-400">.m4v</code>,
           <code class="text-gray-400">.mov</code> and
-          <code class="text-gray-400">.webm</code> (H.264, H.265, AV1, VP9) —
-          the original file is always what gets served.
+          <code class="text-gray-400">.webm</code> (H.264, H.265, AV1, VP9).
         </p>
       </div>
     </section>
@@ -1860,11 +1812,9 @@
             The clips upload themselves
           </p>
           <p class="mt-5 text-gray-400 text-lg leading-relaxed">
-            Firesync is an optional desktop companion that runs in your tray —
-            a second app you install on the machine you record on, not part of
-            the Fireshare server. Point it at the folders your capture software
-            already writes to — Medal, ShadowPlay, your screenshots folder —
-            and new clips are in your library before you've finished the match.
+            A tray app for the PC you record on. Point it at the folders Medal,
+            ShadowPlay or your screenshots land in, and new clips are in your
+            library before the match ends.
           </p>
         </div>
 
@@ -1886,8 +1836,8 @@
               />
             </picture>
             <figcaption class="mt-3 text-[13.5px] text-gray-500 leading-relaxed">
-              Per-folder rules decide where a clip lands, which game it's
-              tagged with, and what's too small to bother sending.
+              Per-folder rules set where a clip lands and which game it's tagged
+              with.
             </figcaption>
           </figure>
 
@@ -1908,8 +1858,7 @@
               />
             </picture>
             <figcaption class="mt-3 text-[13.5px] text-gray-500 leading-relaxed">
-              Every file is accounted for — including the ones it skipped, and
-              the reason it skipped them.
+              Every file is accounted for, including what it skipped and why.
             </figcaption>
           </figure>
         </div>
@@ -1918,22 +1867,19 @@
           <li class="rounded-xl border hairline bg-white/[0.02] p-5">
             <h3 class="text-white font-semibold">It waits for the file</h3>
             <p class="mt-2 text-[13.5px] text-gray-500 leading-relaxed">
-              A recording still being written isn't ready to send. Firesync
-              waits until it's finished before it starts.
+              Recordings still being written are left alone until they're done.
             </p>
           </li>
           <li class="rounded-xl border hairline bg-white/[0.02] p-5">
             <h3 class="text-white font-semibold">Nothing goes up twice</h3>
             <p class="mt-2 text-[13.5px] text-gray-500 leading-relaxed">
-              It remembers everything it has seen, so a re-scan doesn't flood
-              your library with duplicates.
+              A re-scan won't flood your library with duplicates.
             </p>
           </li>
           <li class="rounded-xl border hairline bg-white/[0.02] p-5">
             <h3 class="text-white font-semibold">Tokens, not passwords</h3>
             <p class="mt-2 text-[13.5px] text-gray-500 leading-relaxed">
-              It authenticates with an upload token you can revoke on its own.
-              Your account password never touches it.
+              It signs in with a revocable upload token, never your password.
             </p>
           </li>
         </ul>
@@ -1976,9 +1922,9 @@
         </div>
 
         <p class="mt-5 text-[13px] text-gray-500 leading-relaxed reveal">
-          Windows and Linux — installer, <code class="text-gray-400">.deb</code>,
-          <code class="text-gray-400">.rpm</code> or AppImage. Needs a Fireshare
-          instance and an upload token from Settings → Security → Upload Tokens.
+          Installer, <code class="text-gray-400">.deb</code>,
+          <code class="text-gray-400">.rpm</code> or AppImage. Needs an upload
+          token from Settings → Security → Upload Tokens.
         </p>
       </div>
     </section>
@@ -2067,9 +2013,8 @@
               </svg>
             </summary>
             <p class="pb-5 -mt-1 text-[14.5px] text-gray-400 leading-relaxed">
-              No. Anyone with the link can watch. Private media is link-only —
-              it stays out of feeds and listings but opens for whoever you sent
-              it to — and individual videos can also sit behind a password.
+              No. Anyone with the link can watch. Link-only media stays out of
+              feeds and listings, and any video can sit behind a password.
               Accounts are only for people who upload or manage the library.
             </p>
           </details>
@@ -2095,10 +2040,9 @@
             </summary>
             <p class="pb-5 -mt-1 text-[14.5px] text-gray-400 leading-relaxed">
               MP4, M4V, MOV and WebM, encoded as H.264, H.265, AV1 or VP9 —
-              which covers what ShadowPlay, ReLive and your phone record by
-              default. Because the original is served straight to the browser,
-              it has to be something browsers can play, so MKV recordings need
-              remuxing to MP4 first.
+              what ShadowPlay, ReLive and your phone record by default. Browsers
+              play the original directly, so MKV recordings need remuxing to MP4
+              first.
             </p>
           </details>
 
@@ -2127,68 +2071,6 @@
               <code class="text-gray-300">DOMAIN</code> variable to that
               hostname so link previews point at the right place. Login IP
               whitelisting and TOTP two-factor are built in for the admin side.
-            </p>
-          </details>
-
-          <details class="group reveal">
-            <summary
-              class="flex items-center justify-between gap-6 py-5 text-white font-medium"
-            >
-              Can I give other people accounts?
-              <svg
-                class="chev w-4 h-4 text-gray-500 shrink-0 transition-transform"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M19 9l-7 7-7-7"
-                />
-              </svg>
-            </summary>
-            <p class="pb-5 -mt-1 text-[14.5px] text-gray-400 leading-relaxed">
-              Since v1.8.0, yes. Send an invite link or set a password for them,
-              then grant any mix of ten capabilities. Each account gets a
-              profile page of its own uploads. Settings and user management stay
-              admin-only.
-            </p>
-          </details>
-
-          <details class="group reveal">
-            <summary
-              class="flex items-center justify-between gap-6 py-5 text-white font-medium"
-            >
-              I'm on 1.7.x and I use LDAP. What happens?
-              <svg
-                class="chev w-4 h-4 text-gray-500 shrink-0 transition-transform"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M19 9l-7 7-7-7"
-                />
-              </svg>
-            </summary>
-            <p class="pb-5 -mt-1 text-[14.5px] text-gray-400 leading-relaxed">
-              LDAP was removed in v1.8.0. Fireshare refuses to start while any
-              <code class="text-gray-300">LDAP_*</code> variable is still set,
-              before it touches your database — removing them is how you confirm
-              the upgrade. Each directory account is then converted to a local
-              one, keeping its uploads, profile and permissions, but with no
-              password: you set one or send an invite from Settings → Users.
-              If you still need a directory server, pin to 1.7.9.
-              <a
-                href="/changelog"
-                class="text-fire-400 hover:text-fire-300 underline underline-offset-4 decoration-fire-400/30"
-                >Read the release notes →</a
-              >
             </p>
           </details>
 
@@ -2350,9 +2232,24 @@
       id="dock"
       class="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-6 z-40 flex items-center gap-3 rounded-2xl border hairline bg-dark-900/95 backdrop-blur-xl px-4 py-3 shadow-2xl"
     >
-      <span class="hidden sm:block text-[13px] text-gray-400"
-        >Ready when you are</span
-      >
+      <a
+        href="#cloud"
+        class="group hidden sm:inline-flex items-center gap-1 text-[13px] text-gray-400 hover:text-white transition-colors"
+        >No server?
+        <span class="font-medium text-fire-400 group-hover:text-fire-300"
+          >Cloud is coming</span
+        ><svg
+          class="w-3.5 h-3.5 text-fire-400 group-hover:text-fire-300 transition-transform group-hover:translate-x-0.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </a>
+      <span class="hidden sm:block w-px h-5 bg-white/10" aria-hidden="true"></span>
       <button
         class="copy inline-flex items-center gap-2 h-9 px-3.5 rounded-lg border hairline bg-white/[0.04] hover:bg-white/[0.09] text-[13px] font-medium text-gray-200 transition-colors"
         data-copy="#cmd-hero"
@@ -2517,25 +2414,8 @@
           "pulls",
         );
 
-        // The version pill and the line beside it both come from the latest
-        // release: its tag, and the first heading in its notes. Whatever is in
-        // the markup stays put if the request fails.
-        const headline = (body) => {
-          const heading = (body || "")
-            .split("\n")
-            .map((line) => line.trim())
-            .find((line) => /^#{1,6}\s+\S/.test(line));
-          if (!heading) return "";
-          const text = heading
-            .replace(/^#{1,6}\s+/, "")
-            .replace(/\s*#+$/, "")
-            .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-            .replace(/\*\*|__|`/g, "")
-            .trim();
-          return text.length > 64
-            ? text.slice(0, 63).replace(/[\s,;:—-]+\S*$/, "") + "…"
-            : text;
-        };
+        // The version in the stats row comes from the latest release's tag.
+        // Whatever is in the markup stays put if the request fails.
         fetch(
           "https://api.github.com/repos/fireshare-app/fireshare/releases/latest",
           { headers: { Accept: "application/vnd.github+json" } },
@@ -2543,8 +2423,6 @@
           .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
           .then((release) => {
             if (release.tag_name) put("version", release.tag_name);
-            const title = headline(release.body);
-            if (title) put("release-title", title);
           })
           .catch(() => {});
       })();
