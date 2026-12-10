@@ -66,25 +66,30 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/tailwind.css" />
+    <script src="assets/cloud-waitlist.js" defer></script>
     <style>
       /* ===== Theme ===== */
       :root,
       [data-theme="blaze"] {
+        --accent-300: 255 186 96;
         --accent-400: 255 150 30;
         --accent-500: 224 50 148;
         --accent-600: 200 10 150;
       }
       [data-theme="ember"] {
+        --accent-300: 253 186 116;
         --accent-400: 251 147 60;
         --accent-500: 249 115 22;
         --accent-600: 234 88 12;
       }
       [data-theme="ocean"] {
+        --accent-300: 147 197 253;
         --accent-400: 96 165 250;
         --accent-500: 59 130 246;
         --accent-600: 37 99 235;
       }
       [data-theme="amethyst"] {
+        --accent-300: 216 180 254;
         --accent-400: 192 132 252;
         --accent-500: 168 85 247;
         --accent-600: 147 51 234;
@@ -196,6 +201,33 @@
           #07070f;
       }
 
+      /* ===== Scrollbars on code blocks: thin, dark, accent on hover ===== */
+      /* Chrome, Edge, Safari. The transparent border insets the thumb. */
+      .overflow-x-auto::-webkit-scrollbar {
+        height: 10px;
+      }
+      .overflow-x-auto::-webkit-scrollbar-track,
+      .overflow-x-auto::-webkit-scrollbar-corner {
+        background: transparent;
+      }
+      .overflow-x-auto::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.14);
+        background-clip: padding-box;
+        border: 3px solid transparent;
+        border-radius: 999px;
+      }
+      .overflow-x-auto::-webkit-scrollbar-thumb:hover {
+        background-color: rgb(var(--accent-500) / 0.6);
+      }
+      /* Firefox. Kept out of Chrome, which ignores the rules above once
+         these are set. */
+      @supports not selector(::-webkit-scrollbar) {
+        .overflow-x-auto {
+          scrollbar-width: thin;
+          scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+        }
+      }
+
       /* ===== Sticky bar ===== */
       #dock {
         transform: translateY(130%);
@@ -224,23 +256,26 @@
         border-color: rgb(var(--accent-500) / 0.35);
       }
 
-      .kofi-btn {
-        background-color: #ff5e5b;
-        color: #11111b;
-        transition:
-          background-color 0.2s ease,
-          box-shadow 0.2s ease;
-      }
-      .kofi-btn:hover {
-        background-color: #ff7c79;
-        box-shadow: 0 8px 24px -10px rgba(255, 94, 91, 0.6);
-      }
-
       .shot {
         border-radius: 12px;
         border: 1px solid rgba(255, 255, 255, 0.09);
         overflow: hidden;
         background: #0d0d18;
+      }
+
+      /* A phone screenshot in a thin bezel, laid over a desktop shot. */
+      .phone {
+        padding: 5px;
+        border-radius: 30px;
+        background: #05050b;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow:
+          0 0 0 1px rgba(0, 0, 0, 0.6),
+          0 0 70px -24px rgb(var(--accent-500) / 0.45),
+          0 40px 70px -20px rgba(0, 0, 0, 0.95);
+      }
+      .phone img {
+        border-radius: 25px;
       }
     </style>
 
@@ -289,11 +324,16 @@
           >
         </a>
 
+        <!-- Between md and lg, Why and Tour step aside so Cloud fits. -->
         <div
-          class="hidden md:flex items-center gap-7 text-[13.5px] font-medium text-gray-400"
+          class="hidden md:flex items-center gap-3.5 lg:gap-7 text-[13.5px] font-medium text-gray-400"
         >
-          <a href="#why" class="hover:text-white transition-colors">Why</a>
-          <a href="#tour" class="hover:text-white transition-colors">Tour</a>
+          <a href="#why" class="hidden lg:block hover:text-white transition-colors"
+            >Why</a
+          >
+          <a href="#tour" class="hidden lg:block hover:text-white transition-colors"
+            >Tour</a
+          >
           <a
             href="https://demo.fireshare.net"
             target="_blank"
@@ -303,6 +343,20 @@
           >
           <a href="#features" class="hover:text-white transition-colors"
             >Features</a
+          >
+          <a
+            href="#firesync"
+            class="inline-flex items-center gap-1.5 text-fire-400 hover:text-fire-300 transition-colors"
+            ><span class="w-1.5 h-1.5 rounded-full bg-fire-500"></span
+            >Firesync</a
+          >
+          <a
+            href="/cloud"
+            class="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+            >Cloud<span
+              class="px-1.5 py-px rounded border border-fire-500/30 bg-fire-500/10 font-mono text-[10px] text-fire-400"
+              >soon</span
+            ></a
           >
           <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
           <a href="/changelog" class="hover:text-white transition-colors"
@@ -367,6 +421,17 @@
         >
         <a href="#features" class="hover:text-white">Features</a>
         <a href="#install" class="hover:text-white">Install</a>
+        <a
+          href="#firesync"
+          class="inline-flex items-center gap-1.5 text-fire-400 hover:text-fire-300"
+          ><span class="w-1.5 h-1.5 rounded-full bg-fire-500"></span>Firesync</a
+        >
+        <a href="/cloud" class="inline-flex items-center gap-1.5 hover:text-white"
+          >Cloud<span
+            class="px-1.5 py-px rounded border border-fire-500/30 bg-fire-500/10 font-mono text-[10px] text-fire-400"
+            >soon</span
+          ></a
+        >
         <a href="#faq" class="hover:text-white">FAQ</a>
         <a href="/changelog" class="hover:text-white">Changelog</a>
         <a
@@ -487,7 +552,7 @@
               </div>
               <div class="flex items-baseline gap-1.5">
                 <dd class="font-mono text-white font-semibold">GPLv3</dd>
-                <dt class="text-gray-500">no paid tier</dt>
+                <dt class="text-gray-500">free to self-host</dt>
               </div>
             </dl>
           </div>
@@ -958,7 +1023,7 @@
               >
             </div>
             <p class="mt-4 text-[13px] text-gray-500">
-              Ten capability keys, or three presets — Viewer, Contributor,
+              Eleven capability keys, or three presets — Viewer, Contributor,
               Curator.
             </p>
           </div>
@@ -1039,6 +1104,204 @@
       </div>
     </section>
 
+    <!-- ============ COLLECTIONS ============ -->
+    <section
+      id="collections"
+      class="relative py-20 md:py-28 border-t hairline overflow-hidden"
+    >
+      <div
+        class="absolute inset-0 grid-bg grid-fade opacity-60 pointer-events-none"
+      ></div>
+      <div class="relative max-w-6xl mx-auto px-5">
+        <div class="grid lg:grid-cols-12 gap-x-12 gap-y-6 lg:items-end">
+          <div class="lg:col-span-6 reveal">
+            <span
+              class="inline-flex items-center gap-2 px-2.5 h-6 rounded-md border border-fire-500/30 bg-fire-500/10 font-mono text-[11px] text-fire-400"
+            >
+              <span
+                class="w-1.5 h-1.5 rounded-full bg-fire-400"
+                aria-hidden="true"
+              ></span>
+              New in v1.10
+            </span>
+            <h2
+              class="rule mt-4 text-3xl sm:text-[2.6rem] font-extrabold text-white tracking-[-0.03em] leading-[1.1]"
+            >
+              Collections
+            </h2>
+            <p
+              class="mt-4 text-xl sm:text-2xl font-semibold text-gray-300 tracking-[-0.02em]"
+            >
+              Line them up. <span class="accent-text">Watch them in order.</span>
+            </p>
+          </div>
+          <div class="lg:col-span-6 reveal">
+            <p class="text-gray-400 text-lg leading-relaxed">
+              Put videos into an ordered set and Fireshare plays it like a show.
+              Episodes run in order, playback picks up where you stopped, and
+              the next one starts on its own.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span
+                class="font-mono text-[11.5px] px-2.5 py-1 rounded-md bg-white/5 border hairline text-gray-400"
+                >seasons</span
+              >
+              <span
+                class="font-mono text-[11.5px] px-2.5 py-1 rounded-md bg-white/5 border hairline text-gray-400"
+                >courses</span
+              >
+              <span
+                class="font-mono text-[11.5px] px-2.5 py-1 rounded-md bg-white/5 border hairline text-gray-400"
+                >tournament runs</span
+              >
+              <span
+                class="font-mono text-[11.5px] px-2.5 py-1 rounded-md bg-white/5 border hairline text-gray-400"
+                >watch parties</span
+              >
+              <span
+                class="font-mono text-[11.5px] px-2.5 py-1 rounded-md bg-white/5 border hairline text-gray-400"
+                >highlight reels</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- A collection on the desktop, the same one playing on a phone -->
+        <div class="relative mt-12 md:mt-16 md:mr-12 lg:mr-20 reveal">
+          <div class="shot glow">
+            <picture>
+              <source
+                srcset="assets/images/collections-page.webp"
+                type="image/webp"
+              />
+              <img
+                src="assets/images/collections-page.png"
+                alt="A collection in Fireshare: Cloudline Couriers S1 with its cover art, 5 of 12 episodes watched, a Continue button and the episode list"
+                width="2560"
+                height="1600"
+                class="w-full block"
+                loading="lazy"
+              />
+            </picture>
+          </div>
+          <div
+            class="phone hidden md:block absolute -right-12 lg:-right-20 -bottom-10 w-[23%] max-w-[232px]"
+          >
+            <picture>
+              <source
+                srcset="assets/images/collections-phone.webp"
+                type="image/webp"
+              />
+              <img
+                src="assets/images/collections-phone.png"
+                alt="The same collection on a phone, playing episode six with the episode list underneath"
+                width="1170"
+                height="2532"
+                class="w-full block"
+                loading="lazy"
+              />
+            </picture>
+          </div>
+        </div>
+
+        <!-- Side-by-side rows on tablets, three cards from lg up -->
+        <div class="mt-16 md:mt-24 grid lg:grid-cols-3 gap-5">
+          <div
+            class="reveal rounded-xl border hairline bg-white/[0.02] overflow-hidden flex flex-col md:max-lg:flex-row md:max-lg:items-center"
+          >
+            <picture class="md:max-lg:w-1/2 md:max-lg:shrink-0">
+              <source
+                srcset="assets/images/collections-player.webp"
+                type="image/webp"
+              />
+              <img
+                src="assets/images/collections-player.png"
+                alt="An episode playing inside a collection, paused at 15:03 with a subtitle on screen, Previous and Next buttons and autoplay switched on"
+                width="1600"
+                height="1000"
+                class="w-full block border-b hairline md:max-lg:border-b-0 md:max-lg:border-r"
+                loading="lazy"
+              />
+            </picture>
+            <div class="p-6">
+              <h3 class="text-lg font-bold text-white tracking-[-0.01em]">
+                Press play once
+              </h3>
+              <p class="mt-2 text-[14px] text-gray-400 leading-relaxed">
+                Previous, next and autoplay into the next video. Progress is
+                saved to your account, so the couch picks up where the laptop
+                left off, and anything you finish gets a check mark.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="reveal rounded-xl border hairline bg-white/[0.02] overflow-hidden flex flex-col md:max-lg:flex-row md:max-lg:items-center"
+          >
+            <picture class="md:max-lg:w-1/2 md:max-lg:shrink-0">
+              <source
+                srcset="assets/images/collections-access.webp"
+                type="image/webp"
+              />
+              <img
+                src="assets/images/collections-access.png"
+                alt="Editing a collection's access: public, private, password or users only, limited here to three named people"
+                width="1600"
+                height="1000"
+                class="w-full block border-b hairline md:max-lg:border-b-0 md:max-lg:border-r"
+                loading="lazy"
+              />
+            </picture>
+            <div class="p-6">
+              <h3 class="text-lg font-bold text-white tracking-[-0.01em]">
+                Decide who gets in
+              </h3>
+              <p class="mt-2 text-[14px] text-gray-400 leading-relaxed">
+                Each collection has its own door: public, link-only, password,
+                or signed-in users, either all of them or just the people you
+                pick.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="reveal rounded-xl border hairline bg-white/[0.02] overflow-hidden flex flex-col md:max-lg:flex-row md:max-lg:items-center"
+          >
+            <picture class="md:max-lg:w-1/2 md:max-lg:shrink-0">
+              <source
+                srcset="assets/images/collections-grid.webp"
+                type="image/webp"
+              />
+              <img
+                src="assets/images/collections-grid.png"
+                alt="The Collections page: eight collections with cover art, video counts and who can watch each"
+                width="1600"
+                height="1000"
+                class="w-full block border-b hairline md:max-lg:border-b-0 md:max-lg:border-r"
+                loading="lazy"
+              />
+            </picture>
+            <div class="p-6">
+              <h3 class="text-lg font-bold text-white tracking-[-0.01em]">
+                Curate without copying
+              </h3>
+              <p class="mt-2 text-[14px] text-gray-400 leading-relaxed">
+                Collections link to videos instead of duplicating them, so one
+                clip can sit in a season, a highlight reel and a watch party at
+                once. Add from your library or upload straight into one.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-10 text-[13px] text-gray-500 reveal">
+          Upload tokens can drop new videos straight into a collection, and the
+          Curator preset includes the
+          <code class="text-gray-400">manage_collections</code> permission.
+        </p>
+      </div>
+    </section>
+
     <!-- ============ FEATURES ============ -->
     <section id="features" class="relative py-20 md:py-28 border-t hairline">
       <div class="max-w-6xl mx-auto px-5">
@@ -1080,6 +1343,7 @@
             </h3>
             <ul class="space-y-3 text-[14px] text-gray-400">
               <li>Automatic game sorting with cover art</li>
+              <li>Collections that play in order and resume</li>
               <li>Tags and full-library search</li>
               <li>Image gallery with lightbox</li>
               <li>In-browser trim &amp; crop</li>
@@ -1097,7 +1361,7 @@
             </h3>
             <ul class="space-y-3 text-[14px] text-gray-400">
               <li>Multi-user accounts</li>
-              <li>Ten granular permission keys</li>
+              <li>Eleven granular permission keys</li>
               <li>Viewer / Contributor / Curator presets</li>
               <li>Shareable profile pages</li>
               <li>Avatars and banners</li>
@@ -1379,6 +1643,203 @@
       </div>
     </section>
 
+    <!-- ============ FIRESHARE CLOUD (coming soon) ============ -->
+    <!-- Keep plans, prices and hardware off this page until launch. -->
+    <section
+      id="cloud"
+      class="relative py-20 md:py-28 border-t hairline overflow-hidden"
+    >
+      <div
+        class="absolute inset-0 grid-bg grid-fade opacity-60 pointer-events-none"
+      ></div>
+      <div class="relative max-w-6xl mx-auto px-5">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 min-w-0 reveal">
+            <span
+              class="inline-flex items-center gap-2 px-2.5 h-6 rounded-md border border-fire-500/30 bg-fire-500/10 font-mono text-[11px] text-fire-400"
+            >
+              <span class="relative flex w-1.5 h-1.5" aria-hidden="true">
+                <span
+                  class="absolute inset-0 rounded-full bg-fire-400 opacity-75 motion-safe:animate-ping"
+                ></span>
+                <span
+                  class="relative w-1.5 h-1.5 rounded-full bg-fire-400"
+                ></span>
+              </span>
+              Coming soon
+            </span>
+            <h2
+              class="rule mt-4 text-3xl sm:text-[2.6rem] font-extrabold text-white tracking-[-0.03em] leading-[1.1]"
+            >
+              Fireshare Cloud
+            </h2>
+            <p
+              class="mt-4 text-xl sm:text-2xl font-semibold text-gray-300 tracking-[-0.02em]"
+            >
+              All of Fireshare. None of the server.
+            </p>
+            <p class="mt-5 max-w-2xl text-gray-400 text-lg leading-relaxed">
+              Not everyone has a box in the closet, and not everyone wants one.
+              Fireshare Cloud will run Fireshare for you, so you can skip the
+              Docker, the reverse proxy and the port forwarding and go straight
+              to pasting links.
+            </p>
+
+            <ul class="mt-9 grid sm:grid-cols-3 gap-4">
+              <li class="rounded-xl border hairline bg-white/[0.02] p-5">
+                <h3 class="text-white font-semibold">Nothing to maintain</h3>
+                <p class="mt-2 text-[13.5px] text-gray-500 leading-relaxed">
+                  Hosting, updates and HTTPS certificates are taken care of.
+                </p>
+              </li>
+              <li class="rounded-xl border hairline bg-white/[0.02] p-5">
+                <h3 class="text-white font-semibold">Ready to share</h3>
+                <p class="mt-2 text-[13.5px] text-gray-500 leading-relaxed">
+                  Pick a name and your library has a public link from day one.
+                </p>
+              </li>
+              <li class="rounded-xl border hairline bg-white/[0.02] p-5">
+                <h3 class="text-white font-semibold">Same Fireshare</h3>
+                <p class="mt-2 text-[13.5px] text-gray-500 leading-relaxed">
+                  Built on the open-source app, which stays free to self-host.
+                </p>
+              </li>
+            </ul>
+
+            <a
+              href="/cloud"
+              class="mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-fire-400 hover:text-fire-300 transition-colors"
+              >More about Fireshare Cloud
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="lg:col-span-5 min-w-0 reveal">
+            <!-- Sends through assets/cloud-waitlist.js to the Fireshare Cloud
+                 panel, which keeps the list. -->
+            <div
+              class="rounded-2xl border hairline bg-dark-900/90 p-6 sm:p-8 glow"
+              data-waitlist="home"
+            >
+              <div data-waitlist-signup>
+                <h3
+                  class="text-xl font-bold text-white tracking-[-0.02em]"
+                >
+                  Get notified when it launches
+                </h3>
+                <p class="mt-2 text-[14px] text-gray-400 leading-relaxed">
+                  Plans and pricing arrive with the launch. Leave your email and
+                  you'll hear about it first.
+                </p>
+
+                <form method="post" class="relative mt-6">
+                  <label
+                    for="cloud-email"
+                    class="block text-[13px] font-medium text-gray-300"
+                    >Email address</label
+                  >
+                  <div class="mt-2 flex flex-col sm:flex-row gap-2">
+                    <input
+                      id="cloud-email"
+                      type="email"
+                      name="email"
+                      required
+                      autocomplete="email"
+                      placeholder="you@example.com"
+                      class="h-12 w-full sm:flex-1 min-w-0 rounded-xl border hairline bg-white/[0.04] px-4 text-[15px] text-white placeholder:text-gray-600 focus:outline-none focus:border-fire-500/60 focus:ring-2 focus:ring-fire-500/25 transition-colors"
+                    />
+                    <button
+                      type="submit"
+                      class="h-12 shrink-0 inline-flex items-center justify-center px-5 rounded-xl bg-gradient-to-r from-fire-400 to-fire-600 text-white font-semibold shadow-lg shadow-fire-500/25 hover:brightness-110 disabled:opacity-60 disabled:cursor-wait transition-all"
+                    >
+                      <span class="label">Notify me</span>
+                    </button>
+                  </div>
+                  <!-- Bots fill in every field; people never see this one. -->
+                  <div
+                    class="absolute -left-[10000px] w-px h-px overflow-hidden"
+                    aria-hidden="true"
+                  >
+                    <label
+                      >Leave this empty
+                      <input
+                        type="text"
+                        name="website"
+                        tabindex="-1"
+                        autocomplete="off"
+                    /></label>
+                  </div>
+                  <p
+                    data-waitlist-error
+                    class="hidden mt-3 text-[13px] text-red-400"
+                    role="alert"
+                  ></p>
+                  <p class="mt-4 text-[12.5px] text-gray-500 leading-relaxed">
+                    Only emails about Fireshare Cloud. Unsubscribe anytime.
+                  </p>
+                </form>
+              </div>
+
+              <div
+                data-waitlist-done
+                class="hidden outline-none"
+                tabindex="-1"
+              >
+                <span
+                  class="w-11 h-11 rounded-xl border border-emerald-500/20 bg-emerald-500/10 grid place-items-center"
+                  aria-hidden="true"
+                >
+                  <svg
+                    class="w-5 h-5 text-emerald-400"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                </span>
+                <h3
+                  class="mt-5 text-xl font-bold text-white tracking-[-0.02em]"
+                >
+                  Check your inbox
+                </h3>
+                <p class="mt-2 text-[14px] text-gray-400 leading-relaxed">
+                  We sent a confirmation link to
+                  <span class="text-gray-200 font-medium break-words"
+                    data-waitlist-email
+                  ></span
+                  >. Click it and you're on the list.
+                </p>
+                <p class="mt-4 text-[12.5px] text-gray-500 leading-relaxed">
+                  Nothing there? Check your spam folder, or
+                  <button
+                    type="button"
+                    data-waitlist-again
+                    class="text-fire-400 hover:text-fire-300 underline underline-offset-4 decoration-fire-400/30"
+                  >
+                    use a different address</button
+                  >.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ============ COMPANION APP ============ -->
     <section id="firesync" class="relative py-20 md:py-28 border-t hairline">
@@ -1386,18 +1847,24 @@
         <div class="max-w-2xl reveal">
           <span
             class="inline-flex items-center gap-2 px-2.5 h-6 rounded-md border hairline bg-white/[0.03] font-mono text-[11px] text-fire-400"
-            >Companion app</span
+            >Separate app · Windows &amp; Linux</span
           >
           <h2
             class="rule mt-4 text-3xl sm:text-[2.6rem] font-extrabold text-white tracking-[-0.03em] leading-[1.1]"
           >
-            The clips upload themselves
+            Meet Firesync
           </h2>
+          <p
+            class="mt-4 text-xl sm:text-2xl font-semibold text-gray-300 tracking-[-0.02em]"
+          >
+            The clips upload themselves
+          </p>
           <p class="mt-5 text-gray-400 text-lg leading-relaxed">
-            Firesync is a tray companion for Windows and Linux. Point it at the
-            folders your capture software already writes to — Medal,
-            ShadowPlay, your screenshots folder — and new clips are in your
-            library before you've finished the match.
+            Firesync is an optional desktop companion that runs in your tray —
+            a second app you install on the machine you record on, not part of
+            the Fireshare server. Point it at the folders your capture software
+            already writes to — Medal, ShadowPlay, your screenshots folder —
+            and new clips are in your library before you've finished the match.
           </p>
         </div>
 
@@ -1745,9 +2212,9 @@
               </svg>
             </summary>
             <p class="pb-5 -mt-1 text-[14.5px] text-gray-400 leading-relaxed">
-              Yes — GPLv3, no paid tier, nothing held back. Sponsoring is
-              optional and pays for the public demo server and the weekends that
-              go into new releases.
+              Yes — GPLv3, and self-hosting it costs nothing. Fireshare Cloud,
+              when it arrives, is for people who'd rather have someone else run
+              the server; the self-hosted version stays free and open source.
             </p>
           </details>
         </div>
@@ -1818,49 +2285,6 @@
             Star on GitHub
           </a>
         </div>
-
-        <div class="mt-14 pt-10 border-t hairline">
-          <p class="text-[13.5px] text-gray-500 max-w-md mx-auto">
-            Fireshare is built on weekends. Sponsoring keeps the demo server
-            online and the releases coming.
-          </p>
-          <div class="mt-5 flex flex-wrap justify-center gap-3">
-            <a
-              href="https://github.com/sponsors/ShaneIsrael"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-5 h-10 rounded-xl bg-pink-500/10 hover:bg-pink-500/20 border border-pink-500/20 text-pink-400 hover:text-pink-300 text-[13.5px] font-semibold transition-colors"
-            >
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                <path
-                  d="M12 21.593c-.169-.197-3.77-3.374-5.812-5.55C4.503 14.226 3 12.348 3 10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 2.348-1.503 4.226-3.188 6.043C15.77 18.219 12.169 21.396 12 21.593z"
-                />
-              </svg>
-              Sponsor on GitHub
-            </a>
-            <a
-              href="https://ko-fi.com/fireshare"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="kofi-btn inline-flex items-center gap-2 px-5 h-10 rounded-xl text-[13.5px] font-semibold"
-            >
-              <svg
-                class="w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zm4-4h8"
-                />
-              </svg>
-              Support on Ko-fi
-            </a>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -1914,12 +2338,8 @@
             class="hover:text-gray-300 transition-colors"
             >Report a bug</a
           >
-          <a
-            href="https://github.com/sponsors/ShaneIsrael"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hover:text-gray-300 transition-colors"
-            >Sponsor</a
+          <a href="/cloud" class="hover:text-gray-300 transition-colors"
+            >Fireshare Cloud</a
           >
         </nav>
       </div>
@@ -2041,15 +2461,21 @@
       })();
 
       // ── Sticky dock: show once the hero is behind you ──
+      // Hidden over the install section (it repeats it) and the Cloud signup
+      // (it would cover the email field on a phone).
       (() => {
         const dock = document.getElementById("dock");
-        const install = document.getElementById("install");
+        const hide = ["install", "cloud"]
+          .map((id) => document.getElementById(id))
+          .filter(Boolean);
         const hero = document.getElementById("top");
         const update = () => {
           const past = window.scrollY > hero.offsetHeight * 0.75;
-          const rect = install.getBoundingClientRect();
-          const onInstall = rect.top < window.innerHeight && rect.bottom > 0;
-          dock.classList.toggle("up", past && !onInstall);
+          const covering = hide.some((el) => {
+            const rect = el.getBoundingClientRect();
+            return rect.top < window.innerHeight && rect.bottom > 0;
+          });
+          dock.classList.toggle("up", past && !covering);
         };
         update();
         window.addEventListener("scroll", update, { passive: true });

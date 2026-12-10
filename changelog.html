@@ -34,24 +34,28 @@
       /* ===== Theme Definitions ===== */
       :root,
       [data-theme="blaze"] {
+        --accent-300: 255 186 96;
         --accent-400: 255 150 30;
         --accent-500: 224 50 148;
         --accent-600: 200 10 150;
       }
 
       [data-theme="ember"] {
+        --accent-300: 253 186 116;
         --accent-400: 251 147 60;
         --accent-500: 249 115 22;
         --accent-600: 234 88 12;
       }
 
       [data-theme="ocean"] {
+        --accent-300: 147 197 253;
         --accent-400: 96 165 250;
         --accent-500: 59 130 246;
         --accent-600: 37 99 235;
       }
 
       [data-theme="amethyst"] {
+        --accent-300: 216 180 254;
         --accent-400: 192 132 252;
         --accent-500: 168 85 247;
         --accent-600: 147 51 234;
@@ -166,6 +170,31 @@
         margin-bottom: 0.75rem;
       }
 
+      /* Scrollbars on code blocks: thin, dark, accent on hover (same as the
+         home page). The transparent border insets the thumb. */
+      .release-body pre::-webkit-scrollbar {
+        height: 10px;
+      }
+      .release-body pre::-webkit-scrollbar-track,
+      .release-body pre::-webkit-scrollbar-corner {
+        background: transparent;
+      }
+      .release-body pre::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.14);
+        background-clip: padding-box;
+        border: 3px solid transparent;
+        border-radius: 999px;
+      }
+      .release-body pre::-webkit-scrollbar-thumb:hover {
+        background-color: rgb(var(--accent-500) / 0.6);
+      }
+      @supports not selector(::-webkit-scrollbar) {
+        .release-body pre {
+          scrollbar-width: thin;
+          scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+        }
+      }
+
       .release-body pre code {
         background: none;
         border: none;
@@ -208,20 +237,6 @@
         background-size: 200% 100%;
         animation: shimmer 1.5s infinite;
         border-radius: 6px;
-      }
-
-      /* Ko-fi button */
-      .kofi-btn {
-        background-color: #ff5e5b;
-        color: #11111b;
-        transition:
-          background-color 0.2s ease,
-          box-shadow 0.2s ease;
-      }
-
-      .kofi-btn:hover {
-        background-color: #ff7c79;
-        box-shadow: 0 8px 24px -10px rgba(255, 94, 91, 0.6);
       }
     </style>
   </head>
@@ -269,33 +284,14 @@
             class="text-gray-400 hover:text-white transition-colors"
             >Install</a
           >
+          <a href="/cloud" class="text-gray-400 hover:text-white transition-colors"
+            >Cloud</a
+          >
           <a href="/changelog" class="text-white transition-colors"
             >Changelog</a
           >
         </div>
         <div class="flex items-center gap-3">
-          <a
-            href="https://ko-fi.com/fireshare"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Support on Ko-fi"
-            class="kofi-btn hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-semibold"
-          >
-            <svg
-              class="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zm4-4h8"
-              />
-            </svg>
-            Support on Ko-fi
-          </a>
           <!-- Theme picker -->
           <div class="relative" id="theme-toggle-wrapper">
             <button
@@ -409,32 +405,15 @@
           >Install</a
         >
         <a
+          href="/cloud"
+          class="block text-gray-400 hover:text-white transition-colors text-sm font-medium"
+          >Fireshare Cloud</a
+        >
+        <a
           href="/changelog"
           class="block text-white transition-colors text-sm font-medium"
           >Changelog</a
         >
-        <a
-          href="https://ko-fi.com/fireshare"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="Support on Ko-fi"
-          class="kofi-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold"
-        >
-          <svg
-            class="w-4 h-4"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zm4-4h8"
-            />
-          </svg>
-          Support on Ko-fi
-        </a>
       </div>
     </nav>
 
@@ -577,12 +556,8 @@
             class="hover:text-gray-300 transition-colors"
             >Demo</a
           >
-          <a
-            href="https://ko-fi.com/fireshare"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hover:text-gray-300 transition-colors"
-            >Donate</a
+          <a href="/cloud" class="hover:text-gray-300 transition-colors"
+            >Fireshare Cloud</a
           >
         </div>
       </div>

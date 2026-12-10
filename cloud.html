@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fireshare Cloud — Fireshare, without the server</title>
+    <script>
+      document.documentElement.classList.add("js");
+      document.documentElement.setAttribute(
+        "data-theme",
+        localStorage.getItem("fireshare-theme") || "blaze",
+      );
+    </script>
+    <script
+      defer
+      src="https://umami.shaneisrael.net/script.js"
+      data-website-id="54a348ce-9d04-4e70-80a4-e95338d1dd06"
+    ></script>
+    <script
+      defer
+      src="https://umami.shaneisrael.net/recorder.js"
+      data-website-id="54a348ce-9d04-4e70-80a4-e95338d1dd06"
+      data-sample-rate="0.2"
+      data-mask-level="moderate"
+      data-max-duration="300000"
+    ></script>
+    <!-- Plans, prices and hardware stay off this page until launch. -->
+    <meta
+      name="description"
+      content="Fireshare Cloud is coming: Fireshare, run for you. No Docker, no reverse proxy, no server to keep alive. Join the list to hear when it opens."
+    />
+    <meta
+      property="og:title"
+      content="Fireshare Cloud — Fireshare, without the server"
+    />
+    <meta
+      property="og:description"
+      content="Fireshare, run for you. No Docker, no reverse proxy, no server to keep alive. Coming soon."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://fireshare.net/assets/images/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://fireshare.net/cloud" />
+    <meta property="og:site_name" content="Fireshare" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Fireshare Cloud — Fireshare, without the server"
+    />
+    <meta
+      name="twitter:description"
+      content="Fireshare, run for you. No Docker, no reverse proxy, no server to keep alive. Coming soon."
+    />
+    <meta
+      name="twitter:image"
+      content="https://fireshare.net/assets/images/og-cover.jpg"
+    />
+    <meta name="theme-color" content="#0b0b14" />
+    <link rel="canonical" href="https://fireshare.net/cloud" />
+    <link rel="icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/tailwind.css" />
+    <script src="assets/cloud-waitlist.js" defer></script>
+    <style>
+      /* ===== Theme (same as the home page) ===== */
+      :root,
+      [data-theme="blaze"] {
+        --accent-300: 255 186 96;
+        --accent-400: 255 150 30;
+        --accent-500: 224 50 148;
+        --accent-600: 200 10 150;
+      }
+      [data-theme="ember"] {
+        --accent-300: 253 186 116;
+        --accent-400: 251 147 60;
+        --accent-500: 249 115 22;
+        --accent-600: 234 88 12;
+      }
+      [data-theme="ocean"] {
+        --accent-300: 147 197 253;
+        --accent-400: 96 165 250;
+        --accent-500: 59 130 246;
+        --accent-600: 37 99 235;
+      }
+      [data-theme="amethyst"] {
+        --accent-300: 216 180 254;
+        --accent-400: 192 132 252;
+        --accent-500: 168 85 247;
+        --accent-600: 147 51 234;
+      }
+
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+      }
+      .font-mono,
+      code {
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo,
+          monospace;
+      }
+
+      /* ===== Reveal on scroll (JS-gated so the page works without JS) ===== */
+      .js .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .js .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .js .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      /* ===== Surfaces ===== */
+      .grid-bg {
+        background-image:
+          radial-gradient(
+            ellipse 80% 60% at 50% -10%,
+            rgb(var(--accent-500) / 0.18),
+            transparent 65%
+          ),
+          radial-gradient(
+            ellipse 50% 40% at 85% 10%,
+            rgb(var(--accent-400) / 0.08),
+            transparent 60%
+          ),
+          linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+          );
+        background-size:
+          100% 100%,
+          100% 100%,
+          64px 64px,
+          64px 64px;
+      }
+      .grid-fade {
+        -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+        mask-image: linear-gradient(to bottom, #000 55%, transparent);
+      }
+      .hairline {
+        border-color: rgba(255, 255, 255, 0.07);
+      }
+      .glow {
+        box-shadow:
+          0 0 90px -20px rgb(var(--accent-500) / 0.35),
+          0 40px 80px -30px rgba(0, 0, 0, 0.9);
+      }
+      .accent-text {
+        background: linear-gradient(
+          100deg,
+          rgb(var(--accent-400)),
+          rgb(var(--accent-500)) 55%,
+          rgb(var(--accent-600))
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .rule::before {
+        content: "";
+        display: block;
+        width: 34px;
+        height: 2px;
+        margin-bottom: 1.15rem;
+        border-radius: 2px;
+        background: linear-gradient(
+          90deg,
+          rgb(var(--accent-400)),
+          rgb(var(--accent-600))
+        );
+      }
+      .rule-center::before {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .shot {
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        overflow: hidden;
+        background: #0d0d18;
+      }
+
+      /* ===== FAQ ===== */
+      details > summary {
+        list-style: none;
+        cursor: pointer;
+      }
+      details > summary::-webkit-details-marker {
+        display: none;
+      }
+      details[open] summary .chev {
+        transform: rotate(180deg);
+      }
+    </style>
+  </head>
+
+  <body class="bg-dark-950 text-gray-300 antialiased overflow-x-hidden">
+    <a
+      href="#notify"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-white focus:text-black"
+      >Skip to the signup form</a
+    >
+
+    <!-- ============ NAV ============ -->
+    <nav
+      class="fixed top-0 inset-x-0 z-50 border-b hairline bg-dark-950/85 backdrop-blur-xl"
+    >
+      <div
+        class="max-w-6xl mx-auto flex items-center justify-between gap-4 px-5 h-16"
+      >
+        <a href="/" class="flex items-center gap-2.5 shrink-0">
+          <picture>
+            <source srcset="assets/images/logo.webp" type="image/webp" />
+            <img
+              src="assets/images/logo.png"
+              alt=""
+              width="639"
+              height="899"
+              class="h-8 w-auto"
+            />
+          </picture>
+          <span class="text-[17px] font-bold text-white tracking-tight"
+            >Fireshare</span
+          >
+        </a>
+
+        <div
+          class="hidden md:flex items-center gap-5 lg:gap-7 text-[13.5px] font-medium text-gray-400"
+        >
+          <a href="/#features" class="hover:text-white transition-colors"
+            >Features</a
+          >
+          <a href="/#install" class="hover:text-white transition-colors"
+            >Self-host</a
+          >
+          <a
+            href="https://demo.fireshare.net"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-white transition-colors"
+            >Demo</a
+          >
+          <a href="/#firesync" class="hover:text-white transition-colors"
+            >Firesync</a
+          >
+          <a
+            href="/cloud"
+            aria-current="page"
+            class="inline-flex items-center gap-1.5 text-white"
+            >Cloud<span
+              class="px-1.5 py-px rounded border border-fire-500/30 bg-fire-500/10 font-mono text-[10px] text-fire-400"
+              >soon</span
+            ></a
+          >
+          <a href="/changelog" class="hover:text-white transition-colors"
+            >Changelog</a
+          >
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a
+            href="#notify"
+            class="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-white text-black text-[13px] font-semibold hover:bg-gray-200 transition-colors"
+          >
+            Get notified
+          </a>
+          <button
+            id="menu-btn"
+            class="md:hidden p-2 -mr-1 rounded-lg hover:bg-white/10 text-gray-300"
+            aria-label="Menu"
+            aria-expanded="false"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 7h16M4 12h16M4 17h16"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div
+        id="menu"
+        class="hidden md:hidden border-t hairline px-5 py-4 grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-gray-400"
+      >
+        <a href="/" class="hover:text-white">Home</a>
+        <a href="/#features" class="hover:text-white">Features</a>
+        <a href="/#install" class="hover:text-white">Self-host</a>
+        <a
+          href="https://demo.fireshare.net"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-white"
+          >Live demo</a
+        >
+        <a href="/#firesync" class="hover:text-white">Firesync</a>
+        <a href="/changelog" class="hover:text-white">Changelog</a>
+        <a
+          href="https://github.com/fireshare-app/fireshare"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-white"
+          >GitHub</a
+        >
+      </div>
+    </nav>
+
+    <!-- ============ HERO ============ -->
+    <header id="top" class="relative pt-16">
+      <div class="absolute inset-0 grid-bg grid-fade pointer-events-none"></div>
+
+      <div class="relative max-w-3xl mx-auto px-5 pt-16 lg:pt-24 text-center">
+        <span
+          class="inline-flex items-center gap-2 px-2.5 h-6 rounded-md border border-fire-500/30 bg-fire-500/10 font-mono text-[11px] text-fire-400"
+        >
+          <span class="relative flex w-1.5 h-1.5" aria-hidden="true">
+            <span
+              class="absolute inset-0 rounded-full bg-fire-400 opacity-75 motion-safe:animate-ping"
+            ></span>
+            <span class="relative w-1.5 h-1.5 rounded-full bg-fire-400"></span>
+          </span>
+          Fireshare Cloud · Coming soon
+        </span>
+
+        <h1
+          class="mt-7 text-[2.6rem] leading-[1.03] sm:text-6xl lg:text-[4.1rem] font-black text-white tracking-[-0.035em]"
+        >
+          Fireshare,<br />
+          <span class="accent-text">without the server.</span>
+        </h1>
+
+        <p
+          class="mt-7 mx-auto max-w-xl text-lg text-gray-400 leading-relaxed"
+        >
+          Fireshare Cloud runs Fireshare for you. No Docker, no reverse proxy,
+          no port forwarding, no box humming in the closet. Sign up, pick a
+          name, and start dropping links in Discord.
+        </p>
+
+        <!-- Sends through assets/cloud-waitlist.js to the Fireshare Cloud
+             panel, which keeps the list. -->
+        <div id="notify" class="mt-10 mx-auto max-w-lg scroll-mt-24" data-waitlist="cloud-hero">
+          <div data-waitlist-signup>
+            <form method="post" class="relative">
+              <label for="cloud-hero-email" class="sr-only">Email address</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input
+                  id="cloud-hero-email"
+                  type="email"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                  class="h-12 w-full sm:flex-1 min-w-0 rounded-xl border hairline bg-white/[0.04] px-4 text-[15px] text-white placeholder:text-gray-600 focus:outline-none focus:border-fire-500/60 focus:ring-2 focus:ring-fire-500/25 transition-colors"
+                />
+                <button
+                  type="submit"
+                  class="h-12 shrink-0 inline-flex items-center justify-center px-6 rounded-xl bg-gradient-to-r from-fire-400 to-fire-600 text-white font-semibold shadow-lg shadow-fire-500/25 hover:brightness-110 disabled:opacity-60 disabled:cursor-wait transition-all"
+                >
+                  <span class="label">Get notified</span>
+                </button>
+              </div>
+              <!-- Bots fill in every field; people never see this one. -->
+              <div
+                class="absolute -left-[10000px] w-px h-px overflow-hidden"
+                aria-hidden="true"
+              >
+                <label
+                  >Leave this empty
+                  <input
+                    type="text"
+                    name="website"
+                    tabindex="-1"
+                    autocomplete="off"
+                /></label>
+              </div>
+              <p
+                data-waitlist-error
+                class="hidden mt-3 text-[13px] text-red-400"
+                role="alert"
+              ></p>
+              <p class="mt-3 text-[12.5px] text-gray-500">
+                Plans and pricing arrive with the launch. Only emails about
+                Fireshare Cloud, unsubscribe anytime.
+              </p>
+            </form>
+          </div>
+
+          <div
+            data-waitlist-done
+            class="hidden outline-none rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.06] px-6 py-5"
+            tabindex="-1"
+          >
+            <p class="text-white font-semibold">
+              <span class="text-emerald-400" aria-hidden="true">✓</span>
+              Check your inbox
+            </p>
+            <p class="mt-1.5 text-[14px] text-gray-400 leading-relaxed">
+              We sent a confirmation link to
+              <span
+                class="text-gray-200 font-medium break-words"
+                data-waitlist-email
+              ></span
+              >. Click it and you're on the list.
+            </p>
+            <p class="mt-3 text-[12.5px] text-gray-500">
+              Nothing there? Check your spam folder, or
+              <button
+                type="button"
+                data-waitlist-again
+                class="text-fire-400 hover:text-fire-300 underline underline-offset-4 decoration-fire-400/30"
+              >
+                use a different address</button
+              >.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product shot, framed as a hosted library -->
+      <div class="relative max-w-5xl mx-auto px-5 pt-16 pb-20">
+        <div class="shot glow reveal">
+          <div
+            class="flex items-center gap-3 px-4 h-10 border-b hairline bg-white/[0.02]"
+          >
+            <div class="flex items-center gap-1.5 w-12 shrink-0" aria-hidden="true">
+              <span class="w-2.5 h-2.5 rounded-full bg-white/10"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-white/10"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-white/10"></span>
+            </div>
+            <div class="flex-1 min-w-0 flex justify-center">
+              <div
+                class="inline-flex items-center gap-1.5 h-6 max-w-full px-3 rounded-md bg-white/[0.05] font-mono text-[11.5px] text-gray-500"
+              >
+                <svg
+                  class="w-3 h-3 text-emerald-400 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                  />
+                </svg>
+                <span class="truncate"
+                  ><span class="text-gray-200">your-name</span
+                  >.fireshare.net</span
+                >
+              </div>
+            </div>
+            <div class="w-12 shrink-0" aria-hidden="true"></div>
+          </div>
+          <picture>
+            <source srcset="assets/images/cards.webp" type="image/webp" />
+            <img
+              src="assets/images/cards.png"
+              alt="A Fireshare library: a grid of game clips with titles, durations, view counts and game tags"
+              width="2560"
+              height="1368"
+              class="w-full block"
+            />
+          </picture>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ SELF-HOSTED OR CLOUD ============ -->
+    <section id="compare" class="relative py-20 md:py-28 border-t hairline">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="max-w-2xl reveal">
+          <h2
+            class="rule text-3xl sm:text-[2.6rem] font-extrabold text-white tracking-[-0.03em] leading-[1.1]"
+          >
+            Same Fireshare. You pick who runs it.
+          </h2>
+          <p class="mt-5 text-gray-400 text-lg leading-relaxed">
+            Self-hosting isn't going anywhere. Cloud is for everyone who wants
+            the links without the homelab.
+          </p>
+        </div>
+
+        <div class="mt-12 grid md:grid-cols-2 gap-5 reveal">
+          <!-- Self-hosted -->
+          <div class="rounded-2xl border hairline bg-white/[0.02] p-6 sm:p-8 flex flex-col">
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="text-xl font-bold text-white tracking-[-0.02em]">
+                Self-hosted
+              </h3>
+              <span
+                class="px-2.5 h-6 inline-flex items-center rounded-md border hairline bg-white/[0.03] font-mono text-[11px] text-gray-400"
+                >Free · GPLv3</span
+              >
+            </div>
+            <p class="mt-2 text-[14px] text-gray-500">
+              You run it on your own hardware.
+            </p>
+            <ul class="mt-6 space-y-3 text-[14.5px] text-gray-300">
+              <li class="flex gap-3">
+                <svg class="w-5 h-5 shrink-0 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                Runs anywhere Docker does: a NAS, a NUC, an old PC
+              </li>
+              <li class="flex gap-3">
+                <svg class="w-5 h-5 shrink-0 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                Your files stay on disks you own
+              </li>
+              <li class="flex gap-3">
+                <svg class="w-5 h-5 shrink-0 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                You set up the domain, HTTPS and reverse proxy
+              </li>
+              <li class="flex gap-3">
+                <svg class="w-5 h-5 shrink-0 text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                You update it when a new release ships
+              </li>
+            </ul>
+            <div class="mt-auto pt-8"><div class="pt-6 border-t hairline">
+              <a
+                href="/#install"
+                class="inline-flex items-center gap-1.5 text-[14px] font-medium text-gray-300 hover:text-white transition-colors"
+                >Read the install guide
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+              </a>
+            </div></div>
+          </div>
+
+          <!-- Cloud -->
+          <div
+            class="rounded-2xl border border-fire-500/30 bg-gradient-to-b from-fire-500/[0.08] to-transparent p-6 sm:p-8 flex flex-col glow"
+          >
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="text-xl font-bold text-white tracking-[-0.02em]">
+                Fireshare Cloud
+              </h3>
+              <span
+                class="px-2.5 h-6 inline-flex items-center rounded-md border border-fire-500/30 bg-fire-500/10 font-mono text-[11px] text-fire-400"
+                >Coming soon</span
+              >
+            </div>
+            <p class="mt-2 text-[14px] text-gray-400">We run it for you.</p>
+            <ul class="mt-6 space-y-3 text-[14.5px] text-gray-200">
+              <li class="flex gap-3">
+                <svg class="w-5 h-5 shrink-0 text-fire-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                Nothing to install and nothing to keep running
+              </li>
+              <li class="flex gap-3">
+                <svg class="w-5 h-5 shrink-0 text-fire-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                A public address with HTTPS from day one
+              </li>
+              <li class="flex gap-3">
+                <svg class="w-5 h-5 shrink-0 text-fire-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                New releases applied for you
+              </li>
+              <li class="flex gap-3">
+                <svg class="w-5 h-5 shrink-0 text-fire-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                Plans and pricing announced at launch
+              </li>
+            </ul>
+            <div class="mt-auto pt-8"><div class="pt-6 border-t border-fire-500/20">
+              <a
+                href="#notify"
+                class="inline-flex items-center gap-1.5 text-[14px] font-medium text-fire-400 hover:text-fire-300 transition-colors"
+                >Get notified when it opens
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+              </a>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHAT YOU GET ============ -->
+    <section id="included" class="relative py-20 md:py-28 border-t hairline bg-white/[0.012]">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="max-w-2xl reveal">
+          <h2
+            class="rule text-3xl sm:text-[2.6rem] font-extrabold text-white tracking-[-0.03em] leading-[1.1]"
+          >
+            The Fireshare you know
+          </h2>
+          <p class="mt-5 text-gray-400 text-lg leading-relaxed">
+            Cloud is built on the same open-source app, so the parts people
+            love come with it.
+          </p>
+        </div>
+
+        <ul class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+          <li class="rounded-xl border hairline bg-white/[0.02] p-6">
+            <span class="w-10 h-10 rounded-lg bg-fire-500/10 border border-fire-500/20 grid place-items-center text-fire-400" aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
+            </span>
+            <h3 class="mt-4 text-white font-semibold">A link for every clip</h3>
+            <p class="mt-2 text-[13.5px] text-gray-500 leading-relaxed">
+              Every video and image gets its own URL. Make it public,
+              link-only or password-protected.
+            </p>
+          </li>
+          <li class="rounded-xl border hairline bg-white/[0.02] p-6">
+            <span class="w-10 h-10 rounded-lg bg-fire-500/10 border border-fire-500/20 grid place-items-center text-fire-400" aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
+            </span>
+            <h3 class="mt-4 text-white font-semibold">Previews in chat</h3>
+            <p class="mt-2 text-[13.5px] text-gray-500 leading-relaxed">
+              Links unfurl into rich embeds in Discord, Slack and Twitter.
+            </p>
+          </li>
+          <li class="rounded-xl border hairline bg-white/[0.02] p-6">
+            <span class="w-10 h-10 rounded-lg bg-fire-500/10 border border-fire-500/20 grid place-items-center text-fire-400" aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" /></svg>
+            </span>
+            <h3 class="mt-4 text-white font-semibold">Sorted by game</h3>
+            <p class="mt-2 text-[13.5px] text-gray-500 leading-relaxed">
+              Clips are grouped by game with cover art, plus tags and
+              full-library search.
+            </p>
+          </li>
+          <li class="rounded-xl border hairline bg-white/[0.02] p-6">
+            <span class="w-10 h-10 rounded-lg bg-fire-500/10 border border-fire-500/20 grid place-items-center text-fire-400" aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z" /></svg>
+            </span>
+            <h3 class="mt-4 text-white font-semibold">Trim before you share</h3>
+            <p class="mt-2 text-[13.5px] text-gray-500 leading-relaxed">
+              Trim and crop in the browser, and set your own thumbnails and
+              descriptions.
+            </p>
+          </li>
+          <li class="rounded-xl border hairline bg-white/[0.02] p-6">
+            <span class="w-10 h-10 rounded-lg bg-fire-500/10 border border-fire-500/20 grid place-items-center text-fire-400" aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+            </span>
+            <h3 class="mt-4 text-white font-semibold">Room for your friends</h3>
+            <p class="mt-2 text-[13.5px] text-gray-500 leading-relaxed">
+              Invite people with single-use links and choose what each of
+              them can do.
+            </p>
+          </li>
+          <li class="rounded-xl border hairline bg-white/[0.02] p-6">
+            <span class="w-10 h-10 rounded-lg bg-fire-500/10 border border-fire-500/20 grid place-items-center text-fire-400" aria-hidden="true">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" /></svg>
+            </span>
+            <h3 class="mt-4 text-white font-semibold">Works with Firesync</h3>
+            <p class="mt-2 text-[13.5px] text-gray-500 leading-relaxed">
+              The desktop companion sends new clips from your capture folders
+              on its own.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WILL WORK ============ -->
+    <section id="how" class="relative py-20 md:py-28 border-t hairline">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="max-w-2xl reveal">
+          <h2
+            class="rule text-3xl sm:text-[2.6rem] font-extrabold text-white tracking-[-0.03em] leading-[1.1]"
+          >
+            Three steps, no terminal
+          </h2>
+          <p class="mt-5 text-gray-400 text-lg leading-relaxed">
+            If you can make an account, you can run Fireshare.
+          </p>
+        </div>
+
+        <ol class="mt-12 grid sm:grid-cols-3 gap-5 reveal">
+          <li class="rounded-xl border hairline bg-white/[0.02] p-5">
+            <span class="font-mono text-[12px] text-fire-400">01</span>
+            <h3 class="mt-2 text-white font-semibold">Create an account</h3>
+            <p class="mt-2 text-[13.5px] text-gray-500 leading-relaxed">
+              Sign up and choose a plan.
+            </p>
+          </li>
+          <li class="rounded-xl border hairline bg-white/[0.02] p-5">
+            <span class="font-mono text-[12px] text-fire-400">02</span>
+            <h3 class="mt-2 text-white font-semibold">Pick a name</h3>
+            <p class="mt-2 text-[13.5px] text-gray-500 leading-relaxed">
+              Your library gets its own address, with HTTPS already set up.
+            </p>
+          </li>
+          <li class="rounded-xl border hairline bg-white/[0.02] p-5">
+            <span class="font-mono text-[12px] text-fire-400">03</span>
+            <h3 class="mt-2 text-white font-semibold">Upload and share</h3>
+            <p class="mt-2 text-[13.5px] text-gray-500 leading-relaxed">
+              Drag clips into the browser or let Firesync send them, then copy
+              the link.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="relative py-20 md:py-28 border-t hairline">
+      <div class="max-w-3xl mx-auto px-5">
+        <h2
+          class="rule reveal text-3xl sm:text-[2.6rem] font-extrabold text-white tracking-[-0.03em] leading-[1.1]"
+        >
+          Questions so far
+        </h2>
+
+        <div class="mt-12 divide-y divide-white/[0.07] border-y hairline">
+          <details class="group reveal">
+            <summary
+              class="flex items-center justify-between gap-6 py-5 text-white font-medium"
+            >
+              When does it launch?
+              <svg class="chev w-4 h-4 text-gray-500 shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </summary>
+            <p class="pb-5 -mt-1 text-[14.5px] text-gray-400 leading-relaxed">
+              There's no date yet. Join the list and you'll get an email when
+              it opens.
+            </p>
+          </details>
+
+          <details class="group reveal">
+            <summary
+              class="flex items-center justify-between gap-6 py-5 text-white font-medium"
+            >
+              How much will it cost?
+              <svg class="chev w-4 h-4 text-gray-500 shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </summary>
+            <p class="pb-5 -mt-1 text-[14.5px] text-gray-400 leading-relaxed">
+              Plans and pricing will be announced at launch. Joining the list
+              is free and doesn't commit you to anything.
+            </p>
+          </details>
+
+          <details class="group reveal">
+            <summary
+              class="flex items-center justify-between gap-6 py-5 text-white font-medium"
+            >
+              Is self-hosted Fireshare going away?
+              <svg class="chev w-4 h-4 text-gray-500 shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </summary>
+            <p class="pb-5 -mt-1 text-[14.5px] text-gray-400 leading-relaxed">
+              No. Fireshare stays open source under GPLv3 and free to
+              self-host, and new releases keep coming. Cloud is an option for
+              people who don't want to run a server.
+            </p>
+          </details>
+
+          <details class="group reveal">
+            <summary
+              class="flex items-center justify-between gap-6 py-5 text-white font-medium"
+            >
+              Is it the same app I'd install myself?
+              <svg class="chev w-4 h-4 text-gray-500 shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </summary>
+            <p class="pb-5 -mt-1 text-[14.5px] text-gray-400 leading-relaxed">
+              It's built on the same open-source Fireshare, and kept up to date
+              for you as new releases come out.
+            </p>
+          </details>
+
+          <details class="group reveal">
+            <summary
+              class="flex items-center justify-between gap-6 py-5 text-white font-medium"
+            >
+              What happens to my email address?
+              <svg class="chev w-4 h-4 text-gray-500 shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </summary>
+            <p class="pb-5 -mt-1 text-[14.5px] text-gray-400 leading-relaxed">
+              It's used to tell you about Fireshare Cloud and nothing else.
+              Every email has an unsubscribe link.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="relative py-20 md:py-28 border-t hairline overflow-hidden">
+      <div class="absolute inset-0 grid-bg opacity-60 pointer-events-none"></div>
+      <div class="relative max-w-xl mx-auto px-5 text-center reveal">
+        <h2
+          class="text-3xl sm:text-5xl font-extrabold text-white tracking-[-0.03em] leading-[1.08]"
+        >
+          Be first in line.
+        </h2>
+        <p class="mt-5 text-lg text-gray-400">
+          One email when Fireshare Cloud opens.
+        </p>
+
+        <div class="mt-9" data-waitlist="cloud-footer">
+          <div data-waitlist-signup>
+            <form method="post" class="relative">
+              <label for="cloud-footer-email" class="sr-only">Email address</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input
+                  id="cloud-footer-email"
+                  type="email"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                  class="h-12 w-full sm:flex-1 min-w-0 rounded-xl border hairline bg-white/[0.04] px-4 text-[15px] text-white placeholder:text-gray-600 focus:outline-none focus:border-fire-500/60 focus:ring-2 focus:ring-fire-500/25 transition-colors"
+                />
+                <button
+                  type="submit"
+                  class="h-12 shrink-0 inline-flex items-center justify-center px-6 rounded-xl bg-gradient-to-r from-fire-400 to-fire-600 text-white font-semibold shadow-lg shadow-fire-500/25 hover:brightness-110 disabled:opacity-60 disabled:cursor-wait transition-all"
+                >
+                  <span class="label">Get notified</span>
+                </button>
+              </div>
+              <div
+                class="absolute -left-[10000px] w-px h-px overflow-hidden"
+                aria-hidden="true"
+              >
+                <label
+                  >Leave this empty
+                  <input
+                    type="text"
+                    name="website"
+                    tabindex="-1"
+                    autocomplete="off"
+                /></label>
+              </div>
+              <p
+                data-waitlist-error
+                class="hidden mt-3 text-[13px] text-red-400"
+                role="alert"
+              ></p>
+              <p class="mt-3 text-[12.5px] text-gray-500">
+                Only emails about Fireshare Cloud. Unsubscribe anytime.
+              </p>
+            </form>
+          </div>
+
+          <div
+            data-waitlist-done
+            class="hidden outline-none rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.06] px-6 py-5"
+            tabindex="-1"
+          >
+            <p class="text-white font-semibold">
+              <span class="text-emerald-400" aria-hidden="true">✓</span>
+              Check your inbox
+            </p>
+            <p class="mt-1.5 text-[14px] text-gray-400 leading-relaxed">
+              We sent a confirmation link to
+              <span
+                class="text-gray-200 font-medium break-words"
+                data-waitlist-email
+              ></span
+              >. Click it and you're on the list.
+            </p>
+            <p class="mt-3 text-[12.5px] text-gray-500">
+              Nothing there? Check your spam folder, or
+              <button
+                type="button"
+                data-waitlist-again
+                class="text-fire-400 hover:text-fire-300 underline underline-offset-4 decoration-fire-400/30"
+              >
+                use a different address</button
+              >.
+            </p>
+          </div>
+        </div>
+
+        <p class="mt-10 text-[13.5px] text-gray-500">
+          Rather run it yourself?
+          <a
+            href="/#install"
+            class="text-fire-400 hover:text-fire-300 underline underline-offset-4 decoration-fire-400/30"
+            >Self-hosting is free</a
+          >.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="border-t hairline py-10">
+      <div
+        class="max-w-6xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-5 text-[13px] text-gray-500"
+      >
+        <a href="/" class="flex items-center gap-2.5 hover:text-gray-300 transition-colors">
+          <picture>
+            <source srcset="assets/images/logo.webp" type="image/webp" />
+            <img
+              src="assets/images/logo.png"
+              alt=""
+              width="639"
+              height="899"
+              class="h-5 w-auto"
+            />
+          </picture>
+          <span>Fireshare — self-hosted media sharing. GPLv3.</span>
+        </a>
+        <nav class="flex flex-wrap items-center justify-center gap-5">
+          <a
+            href="https://github.com/fireshare-app/fireshare"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-gray-300 transition-colors"
+            >GitHub</a
+          >
+          <a
+            href="https://hub.docker.com/r/shaneisrael/fireshare"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-gray-300 transition-colors"
+            >Docker Hub</a
+          >
+          <a
+            href="https://demo.fireshare.net"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-gray-300 transition-colors"
+            >Demo</a
+          >
+          <a href="/changelog" class="hover:text-gray-300 transition-colors"
+            >Changelog</a
+          >
+          <a
+            href="https://github.com/fireshare-app/fireshare/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-gray-300 transition-colors"
+            >Report a bug</a
+          >
+        </nav>
+      </div>
+    </footer>
+
+    <!-- ============ SCRIPTS ============ -->
+    <script>
+      // ── Mobile menu ──
+      (() => {
+        const btn = document.getElementById("menu-btn");
+        const menu = document.getElementById("menu");
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const open = menu.classList.toggle("hidden");
+          btn.setAttribute("aria-expanded", String(!open));
+        });
+        menu.querySelectorAll("a").forEach((a) =>
+          a.addEventListener("click", () => {
+            menu.classList.add("hidden");
+            btn.setAttribute("aria-expanded", "false");
+          }),
+        );
+      })();
+
+      // ── Reveal on scroll ──
+      (() => {
+        const els = document.querySelectorAll(".reveal");
+        if (!("IntersectionObserver" in window)) {
+          els.forEach((el) => el.classList.add("in"));
+          return;
+        }
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: "0px 0px -60px 0px" },
+        );
+        els.forEach((el) => io.observe(el));
+        // Failsafe: nothing stays invisible if the observer never fires.
+        setTimeout(() => els.forEach((el) => el.classList.add("in")), 3000);
+      })();
+
+      // ── Smooth anchor scroll with nav offset ──
+      // Links to the signup form also put the cursor in its email field.
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const href = a.getAttribute("href");
+          if (href === "#" || href.length < 2) return;
+          const target = document.querySelector(href);
+          if (!target) return;
+          e.preventDefault();
+          window.scrollTo({
+            top: target.getBoundingClientRect().top + window.scrollY - 120,
+            behavior: "smooth",
+          });
+          const field = target.querySelector('input[type="email"]');
+          if (field && !field.closest(".hidden")) {
+            field.focus({ preventScroll: true });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
